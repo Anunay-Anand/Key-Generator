@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>For My Puku 💖</title>
+    <title>For My Nunichan 💖</title>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap"
         rel="stylesheet">
     <style>
@@ -309,6 +309,34 @@
             opacity: .95
         }
 
+        #albumPanel {
+            display: none;
+            padding: 20px;
+        }
+
+        #albumPanel.active {
+            display: block;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform .2s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+
         /* responsive */
         @media (max-width:720px) {
             .main-pic {
@@ -340,20 +368,23 @@
     <div class="container">
         <!-- INTRO -->
         <section class="intro" id="introSection" style="text-align: center;">
-            <h1>I Love You, Samiksha chan ❤️</h1>
-            <img id="mainPic" class="main-pic" src="images/shadesOfPuku/20250607_155137.jpg" alt="Puku - main">
+            <h1>I Love You, Misha chan ❤️</h1>
+            <img id="mainPic" class="main-pic" src="images/ShadesOfMish/image1.jpg" alt="Misha introductary Picture">
             <div class="message card" style="margin: 0 auto;">
-                <p>You're the most beautiful part of my life — my calm, my laughter, my favourite thought. I love you to
-                    the moon and back, Puksuuu. Forever yours,<br><strong>Puku Baby</strong></p>
+                <p>You're the most beautiful part of my life — my calm, my laughter, my favourite thought. I have loved
+                    you profoundly to an extent
+                    even I was unaware of until I read our 4 year old texts, Mish. Forever yours,<br><strong>Nuna
+                        chan</strong></p>
             </div>
         </section>
 
         <!-- MENU -->
         <section class="menu-box card" id="menuBox" style="margin-top:18px;">
-            <h2 style="margin:6px 0 0 0">Ready, Puku?</h2>
+            <h2 style="margin:6px 0 0 0">Ready, Misha?</h2>
             <div style="display:flex;gap:14px;justify-content:center;margin-top:12px;flex-wrap:wrap">
                 <button class="btn" onclick="startQuiz()">💖 Play the Quiz</button>
                 <button class="btn" onclick="startSequence()">🧩 Play the Sequence Game</button>
+                <button onclick="openAlbum()" class="btn">💎 View Album</button>
             </div>
             <div style="margin-top:10px"><span class="hint">Each game has its own score. Win both to unlock a special
                     surprise ✨</span></div>
@@ -374,9 +405,9 @@
         <!-- Poem Section -->
         <section id="poem-section"
             style="background-color:#fff0f5; padding:20px; margin:20px; border-radius:15px; text-align:center;">
-            <h2 style="color:#ff69b4;">💌 A Poem for My Puku 💌</h2>
+            <h2 style="color:#ff69b4;">💌 A Few Poems for My Nunichan 💌</h2>
             <select id="poem-selector" onchange="showPoem()" style="margin-bottom:10px;">
-                <option value="0">My Morning</option>
+                <option value="0">My first poetic words for you</option>
                 <option value="1">Brave Girl</option>
                 <option value="2">My Girl</option>
             </select>
@@ -387,7 +418,7 @@
         <!-- QUIZ PANEL -->
         <section id="quizPanel" class="panel card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-                <h2>Puku Quiz</h2>
+                <h2>Nuna Nuni Quiz</h2>
                 <div><span class="score-pill">Quiz Score: <span id="quizScore">0</span></span></div>
             </div>
             <div id="quizArea" class="quiz-question"></div>
@@ -417,12 +448,21 @@
 
         <!-- Final unlock -->
         <section id="finalPanel" class="final">
-            <h1>🎉 You've unlocked all my love today, baby girl ❤️</h1>
+            <h1>🎉 You've unlocked all my love & care today, baby girl ❤️</h1>
             <p style="margin-top:8px;color:#6a3560">You did it. All my silly rewards and all my heart — today is yours.
             </p>
             <div style="margin-top:18px;text-align:center">
                 <button class="btn" onclick="goHome()">Back to Home</button>
             </div>
+        </section>
+
+        <!-- Hidden Album Section -->
+        <section id="albumPanel" class="panel">
+            <h2 style="color: var(--pink); text-align: center;">💖 Our Album 💖</h2>
+            <div id="albumGallery" class="gallery">
+                <!-- Images will load dynamically -->
+            </div>
+            <button onclick="backToMenuFromAlbum()" class="btn">Back to Menu</button>
         </section>
     </div>
 
@@ -430,7 +470,7 @@
     <div id="overlay" class="overlay">
         <div class="overlay-card">
             <div id="overlayText" style="font-family:'Pacifico',cursive;font-size:1.15rem;color:var(--pink)">Whatever
-                Puku says... she is always right 💖 You Win!!</div>
+                Nuni says... she is always right 💖 You Win!!</div>
             <div id="spinBox" class="spinner"></div>
             <div id="rewardText" style="margin-top:12px;font-size:1.05rem;color:#6a3560"></div>
             <div style="margin-top:14px"><button class="btn" onclick="closeOverlay()">OK</button></div>

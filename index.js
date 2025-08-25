@@ -1,34 +1,34 @@
 // --------- Config ----------
+
 const quizData = [
-    { question: "Who is my favoraite?", answers: ["Puku Baby", "Samiksha chan", "Nuvika", "Puchku"] },
-    { question: "When is our anniversary?", answers: ["Oct 2nd", "Aug 15th", "July 20th", "Oct 11th"] },
-    { question: "Puku is the better half of the halves we are?", answers: ["true", "false"] },
-    { question: "Who loves more in both of us?", answers: ["Puku Baby", "Puku Babyyy"] }
+    { question: "Who is my favoraite?", answers: ["Mishu", "Bow Buu", "Mish chan", "Manshi"] },
+    { question: "When is our anniversary?", answers: ["April 22nd", "Oct 25th", "March 10th", "July 23rd"] },
+    { question: "Bow Buu is the better half of the halves we are?", answers: ["true", "false"] },
+    { question: "Who loves more in both of us?", answers: ["Bow", "Buu"] },
+    { question: "Who has and will be my wife in all my lives?", answers: ["Mishika", "Mansham", "Manaivi", "Buu ji"] },
 ];
+
 const rewards = [
     "🍰 Cheesecake of your choice!!",
-    "🎤 Record an 'I love you Puku' song and send it",
-    "💃 Dance to Puku's tunes and show your moves",
-    "😂 Send funny pics to make Puku laugh",
-    "🍳 Cook for Puku when you're at her place",
+    "🎤 Record an 'I love you Nuni' song and send it",
+    "💃 Dance to Buu's tunes and show your moves",
+    "😂 Send funny pics to make Buu laugh",
+    "🍳 Let Mishi choose a movie and watch it with her",
     "🙏 Say sorry for whatever happens in the next one hour",
     "🎬 Take her on a movie date next week",
     "🌄 Take her on some fun adventure",
     "❤️ Tell her you love her and cuddle up, baby girl",
-    "🔥 Make her melt with your name (wink)"
+    "🔥 Make her melt with your name (wink)",
+    "🫂 Make her say Godi Lalo and pamper puny hooman"
 ];
 // keep images in folder as requested (relative paths)
-const images = [
-    "images/SequenceGame/IMG_20241002_232345.jpg",
-    "images/SequenceGame/8BD87B74-8BDE-4CF2-9FBF-1171A2ED51A5.jpeg",
-    "images/SequenceGame/IMG-20241220-WA0139.jpg",
-    "images/SequenceGame/IMG_20241207_181803.jpg",
-    "images/SequenceGame/IMG-20241225-WA0127.jpg",
-    "images/SequenceGame/Snapchat-2127376322.jpg",
-    "images/SequenceGame/Snapchat-1729979077.jpg",
-    "images/SequenceGame/Snapchat-1743923237.jpg",
-    "images/SequenceGame/Snapchat-576221581.jpg"
-];
+const images = [];
+for (let i = 1; i <= 27; i++) images.push(`images/SequenceGame/image${i}.jpg`);
+
+const albumImages = [];
+for (let i = 1; i <= 7; i++) { // change 12 to number of album pics
+    albumImages.push(`images/HiddenFolder/image${i}.jpg`);
+}
 
 // --------- state ----------
 let quizIndex = 0, quizScore = 0, quizWon = false;
@@ -54,6 +54,21 @@ const imagePool = document.getElementById('imagePool');
 const sequenceArea = document.getElementById('sequenceArea');
 const sequenceMessage = document.getElementById('sequenceMessage');
 const party = document.getElementById('party');
+
+// Title updating logic
+function updateTitle() {
+    const nicknames = ['Mishu', 'Bow buu', 'Misha', 'Barbie', 'Mansha', 'Mishi', 'Mish', 'Mish chan', "Buu ji"];
+    const titleText = `For My ${nicknames[Math.floor(Math.random() * nicknames.length)]} 💖`;
+    document.title = titleText;
+}
+updateTitle();
+
+function updateShades() {
+    const shades = ["images/ShadesOfMish/image1.jpg", "images/ShadesOfMish/image2.jpg", "images/ShadesOfMish/image3.jpg"];
+    const imgTag = document.getElementById("mainPic");
+    imgTag.setAttribute("src", `${shades[Math.floor(shades.length * Math.random())]}`);
+}
+updateShades();
 
 // small UI sound (click/pop) using WebAudio
 let audioCtx = null;
@@ -209,8 +224,12 @@ function checkSequence() {
 // ---------- REWARD + OVERLAY ----------
 function showReward(source) {
     // source: 'quiz' or 'sequence'
+    
+    // Check if quiz Source
+    if(source === "quiz") unlockAlbum();
+
     overlay.classList.add('show');
-    overlayText.innerText = "Whatever Puku says... she is always right 💖 You Win!!";
+    overlayText.innerText = "Whatever Nuni says... she is always right 💖 You Win!!";
     rewardText.innerText = "";
     spinBox.style.display = 'block';
     // spin animation then show reward text
@@ -299,7 +318,6 @@ function playSuccessTone() {
     setTimeout(() => o.stop(), 700);
 }
 
-// ---------- init ----------
 (function init() {
     // show intro + menu initially
     intro.style.display = 'block';
@@ -346,14 +364,73 @@ function prevSong() {
 // Load first song
 loadSong(currentSongIndex);
 
+function unlockAlbum() {
+    const albumPanel = document.getElementById('albumPanel');
+    // Mark album unlocked
+    albumPanel.dataset.unlocked = "true";
+}
+
+function customEncrypt(text, key) {
+  let encrypted = "";
+  for (let i = 0; i < text.length; i++) {
+    const charCode = text.charCodeAt(i) ^ key.charCodeAt(i % key.length);
+    encrypted += String.fromCharCode(charCode);
+  }
+  // convert to base64 for safe storage
+  return btoa(encrypted);
+}
+
+// Usage example
+const ALBUM_HASH = "Aww9BA0HCx0gDApZU1IJEA==";
+const key="mySecretKey123";
+
+async function openAlbum() {
+    const albumPanel = document.getElementById('albumPanel');
+    if (albumPanel.dataset.unlocked === "true") {
+        const entered = prompt("🔒 Enter the secret password: Kaha pe Jalul Jalul aaye?");
+        const enteredHash = customEncrypt(entered, key);
+        console.log('the entered hash', enteredHash);
+        if (enteredHash === ALBUM_HASH) {
+            hideAllPanels();
+            albumPanel.classList.add('active');
+            renderAlbumGallery();
+            playClick();
+        } else {
+            alert("❌ Wrong password, baby 😘");
+        }
+    } else {
+        alert("💖 Complete the quiz first to unlock the album!");
+    }
+}
+
+function renderAlbumGallery() {
+    const gallery = document.getElementById('albumGallery');
+    gallery.innerHTML = '';
+    albumImages.forEach(src => {
+        const img = document.createElement('img');
+        img.src = src;
+        gallery.appendChild(img);
+    });
+}
+
+function backToMenuFromAlbum() {
+    playClick();
+    document.getElementById('albumPanel').classList.remove('active');
+    menuBox.classList.add('active');
+}
+
+
 // 💌 POEM SELECTOR LOGIC
 const poems = [
-    `In your eyes, I see my home,
-In your smile, the sweetest poem.
-Through every day, through every night,
-You're my heart, my joy, my light.
-Whatever comes, we'll always be,
-Forever, just you and me. ❤️`,
+    `ohh manisha tum ho khawisho ka seesha,
+tumhare bin har din hai pheeka,
+ye bachpana aakhir kha se sikha,
+badi pyaari awaaz hai tumhari,
+par padhti ho tum sab pe bhari,
+choti si dikhti ho,
+par baate badi badi hai,
+kadam bhale chote,
+par puri masakali hai ❤️`,
 
     `hey i know it's not our day,
 i know you aren't okay,
